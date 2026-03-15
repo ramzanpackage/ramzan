@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramzan Package 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f2f2f2;
+text-align:center;
+}
+
+.header{
+background:#0b7a2a;
+padding:30px 20px;
+border-bottom:5px solid #064d1a;
+color:white;
+}
+
+.header h1{
+color:white;
+margin:10px 0;
+font-size:28px;
+}
+
+.header h2{
+color:white;
+margin:5px 0;
+}
+
+.header h3{
+color:white;
+margin:5px 0;
+}
+
+.card{
+background:#f7f7f7;
+width:90%;
+max-width:420px;
+margin:40px auto;
+padding:25px;
+border-radius:12px;
+box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+.card p{
+color:#666;
+font-size:16px;
+}
+
+input{
+width:95%;
+padding:14px;
+font-size:18px;
+border:2px solid #ddd;
+border-radius:8px;
+margin-top:10px;
+}
+
+button{
+background:#046a12;
+color:white;
+border:none;
+padding:14px;
+width:100%;
+margin-top:15px;
+font-size:20px;
+border-radius:8px;
+cursor:pointer;
+letter-spacing:1px;
+}
+
+button:hover{
+background:#03510d;
+}
+
+.result{
+margin-top:20px;
+font-size:17px;
+color:#222;
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 14px rgba(0,0,0,0.15);
+text-align:left;
+line-height:2;
+border-left:5px solid #0b7a2a;
+}
+
+.result span{
+font-weight:bold;
+color:#333;
+}
+
+.status{
+color:white;
+background:#0b63ff;
+font-weight:bold;
+padding:5px 12px;
+border-radius:6px;
+font-size:16px;
+}
+
+.notfound{
+font-family:'Noto Nastaliq Urdu', serif;
+font-size:26px;
+color:red;
+text-align:center;
+}
+
+.footer{
+margin-top:30px;
+color:#777;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>Government of Khyber Pakhtunkhwa</h1>
+<h2>Ramzan Package 2026</h2>
+<h3>District Dir Upper</h3>
+
+</div>
+
+<div class="card">
+
+<p>Please enter your 13-digit CNIC number below to check your eligibility and payment status.</p>
+
+<input type="text" id="cnic" placeholder="Enter 13 digits CNIC" maxlength="13">
+
+<button onclick="search()">SEARCH STATUS</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<div class="footer">
+© 2026 District Administration Dir Upper<br>
+Developed By <b>F CEO</b>
+</div>
+
+<script>
+
+async function search(){
+
+let cnic=document.getElementById("cnic").value.trim();
+cnic = cnic.replaceAll("-","");
+
+let res = await fetch("./data.json");
+let data = await res.json();
+
+let found = data.find(x => String(x.nic).replaceAll("-","") === cnic);
+
+if(found){
+
+document.getElementById("result").innerHTML =
+
+"<h3 style='color:#0b7a2a;margin-top:0;'>Beneficiary Details</h3>"+
+
+"<span>CNIC:</span> "+found.nic+"<br>"+
+
+"<span>Name:</span> "+found.name+"<br>"+
+
+"<span>Father Name:</span> "+found.father+"<br>"+
+
+"<span>Mobile:</span> "+found.mobile+"<br>"+
+
+"<span>VC:</span> "+found.vc+"<br>"+
+
+"<span>Payment Status:</span> <span class='status'>Submitted to Peshawar</span>";
+
+}
+
+else{
+
+document.getElementById("result").innerHTML =
+
+"<div class='notfound'>آپ کا ریکارڈ نہیں مل رہا ہے۔</div>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
